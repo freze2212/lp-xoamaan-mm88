@@ -451,9 +451,11 @@ function initLandingApp() {
       resultTitle.innerHTML = 'MÃ ẨN CHƯA ĐƯỢC XOÁ SẠCH';
       resultText.innerHTML = `
 ✅ Tài khoản: ${safeName}
+
 🔄 Mã ẩn chưa được xoá hoàn toàn
 ✴️ Cần bill nạp bất kỳ để kích hoạt lại hệ thống nhận diện để xoá lại
 ⚛️ Sau khi xoá sạch, sẽ kích hoạt các tính năng như BIG WIN, SCATTER và loại bỏ tình trạng soi BCR mọi sảnh.
+
 💎 Liên hệ admin để được hỗ trợ xoá lại mã ẩn`;
     } else {
       resultModalCard.classList.add('modal-infected');

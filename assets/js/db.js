@@ -271,11 +271,16 @@ class LocalDB {
     return newEntry;
   }
 
-  async addBulkCodesAsync({ quantity = 5, prefix = 'VIP', status = 'SAFE', note = '' }) {
+  async addBulkCodesAsync({ quantity = 5, prefix = '', status = 'SAFE', note = '' }) {
+    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const createdList = [];
     for (let i = 0; i < quantity; i++) {
-      const randStr = Math.random().toString(36).substring(2, 6).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
-      const codeStr = `${prefix ? prefix.trim().toUpperCase() + '-' : ''}${randStr}`;
+      let randStr = '';
+      for (let n = 0; n < 6; n += 1) {
+        randStr += alphabet[Math.floor(Math.random() * alphabet.length)];
+      }
+      const cleanPrefix = String(prefix || '').trim().toUpperCase();
+      const codeStr = cleanPrefix ? `${cleanPrefix}-${randStr}` : randStr;
       
       const newEntry = {
         id: 'code_' + Date.now() + '_' + i + '_' + Math.random().toString(36).substring(2, 6),

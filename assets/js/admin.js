@@ -141,11 +141,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const targetUser = singleUser.value.trim();
     const note = singleNote.value.trim();
 
-    // Auto generate if empty
+    // Auto generate 6 random chars if empty
     if (!codeStr) {
-      const prefix = status === 'SAFE' ? 'SAFE' : (status === 'PARTIAL' ? 'PART' : 'WARN');
-      const rand = Math.random().toString(36).substring(2, 6).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
-      codeStr = `MM88-${prefix}-${rand}`;
+      const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let rand = '';
+      for (let i = 0; i < 6; i += 1) {
+        rand += alphabet[Math.floor(Math.random() * alphabet.length)];
+      }
+      codeStr = rand;
     }
 
     try {
@@ -177,7 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btnSubmit.innerHTML = '⏳ Đang tạo và lưu lên máy chủ...';
 
     const status = bulkStatus.value;
-    const prefix = bulkPrefix.value.trim() || 'VIP';
+    const prefix = bulkPrefix.value.trim();
     const quantity = parseInt(bulkQty.value, 10) || 5;
     const note = bulkNote.value.trim();
 
