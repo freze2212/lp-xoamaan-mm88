@@ -6,12 +6,11 @@ function initLandingApp() {
   // State variables
   let selectedHouseId = 'llwin';
   let isScanning = false;
-  let currentActionType = 'delete'; // 'delete' or 'chuyenXau'
+  let currentActionType = 'delete';
 
   // DOM Elements
   const usernameInput = document.getElementById('username-input');
   const btnDeleteCode = document.getElementById('btn-delete-code');
-  const btnChuyenXau = document.getElementById('btn-chuyen-xau');
   const bannersGrid = document.getElementById('banners-grid');
 
   // Security Info Elements
@@ -43,7 +42,6 @@ function initLandingApp() {
 
   // Attach button listeners FIRST (before anything that might throw)
   bindActionButton(btnDeleteCode, 'delete');
-  bindActionButton(btnChuyenXau, 'chuyenXau');
 
   if (btnCancelCode) {
     btnCancelCode.addEventListener('click', (e) => {
@@ -419,22 +417,26 @@ function initLandingApp() {
     showFinalResultModal(username, codeStatus);
   }
 
-  function showFinalResultModal(username, status) {
-    const config = window.db.getConfigForCurrentDomain();
-    const targetLink = config.defaultHouseLink || 'https://3zczf.mm88cc.com/register.html';
-    const supportLink = window.SUPPORT_TELEGRAM || config.supportTelegram || 'https://t.me/XoaMaNhaCai';
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
+  function showFinalResultModal(username, status) {
+    const safeName = escapeHtml(username);
     resultModalCard.className = 'result-modal';
     resultActionArea.innerHTML = '';
 
     if (status === 'SAFE') {
-      // Mã an toàn
       resultModalCard.classList.add('modal-safe');
       resultTitle.className = 'result-status success';
       resultTitle.innerHTML = '🛡️ Xoá Mã Ẩn Thành Công!';
-
       resultText.innerHTML = `
-🔰 <strong>Tài khoản:</strong> ${username}
+🔰 <strong>Tài khoản:</strong> ${safeName}
 
 🔵 <strong>Mã ẩn đã được loại bỏ thành công 100%.</strong>
 ✅ Chế độ theo dõi IP của hệ thống game đã được tắt hoàn toàn.
@@ -443,71 +445,27 @@ function initLandingApp() {
 ✅ Loại bỏ soi cầu BCR mọi sảnh, tối đa hóa tỷ lệ chiến thắng!
 
 💎 <em>Chúc bạn gặp nhiều may mắn và thắng lớn!</em>`;
-
-      // Add Direct MM88 button
-      const btnPlayLLWin = document.createElement('a');
-      btnPlayLLWin.href = targetLink;
-      btnPlayLLWin.target = '_blank';
-      btnPlayLLWin.rel = 'noopener noreferrer';
-      btnPlayLLWin.className = 'btn-close btn-modal-llwin';
-      btnPlayLLWin.innerHTML = `
-        <span style="font-size: 1.15rem; line-height: 1;">🔥</span>
-        <span style="text-align: center;">ĐĂNG KÝ / VÀO CHƠI TẠI MM88 NGAY (LINK CHÍNH THỨC)</span>
-      `;
-
-      resultActionArea.appendChild(btnPlayLLWin);
+    } else if (status === 'PARTIAL') {
+      resultModalCard.classList.add('modal-partial');
+      resultTitle.className = 'result-status warning';
+      resultTitle.innerHTML = 'MÃ ẨN CHƯA ĐƯỢC XOÁ SẠCH';
+      resultText.innerHTML = `
+✅ Tài khoản: ${safeName}
+🔄 Mã ẩn chưa được xoá hoàn toàn
+✴️ Cần bill nạp bất kỳ để kích hoạt lại hệ thống nhận diện để xoá lại
+⚛️ Sau khi xoá sạch, sẽ kích hoạt các tính năng như BIG WIN, SCATTER và loại bỏ tình trạng soi BCR mọi sảnh.
+💎 Liên hệ admin để được hỗ trợ xoá lại mã ẩn`;
     } else {
-      // Dính mã ẩn (INFECTED)
       resultModalCard.classList.add('modal-infected');
       resultTitle.className = 'result-status error danger-alarm';
-      resultTitle.innerHTML = '<span class="danger-siren">🚨</span> <span class="danger-title-text">CẢNH BÁO: DÍNH MÃ IP ĐỘC HẠI!</span>';
-
+      resultTitle.innerHTML = '⛔️ PHÁT HIỆN HOẠT ĐỘNG BẤT THƯỜNG';
       resultText.innerHTML = `
-<div class="infected-popup-content">
-  <div class="infected-user-row">
-    <span class="infected-user-icon">🛑</span>
-    <span><strong>Tài khoản:</strong> <span class="infected-username">${username}</span></span>
-  </div>
-
-  <div class="infected-danger-card">
-    <div class="danger-card-header">
-      <span class="danger-icon-blink">⚠️</span>
-      <span class="danger-card-title">PHÁT HIỆN DẤU HIỆU ĐỘC HẠI</span>
-    </div>
-    <div class="danger-card-body">
-      Tài khoản của bạn vừa được phát hiện có dấu hiệu liên quan đến <span class="text-highlight-danger">địa chỉ IP đáng ngờ/mã IP độc hại</span>. Hãy xóa địa chỉ IP bất thường khỏi tài khoản càng sớm càng tốt để tránh nguy cơ <span class="text-highlight-danger">truy cập trái phép</span>.
-    </div>
-  </div>
-
-  <div class="infected-benefit-card">
-    <div class="benefit-card-header">
-      <span class="benefit-icon">⚡</span>
-      <span class="benefit-card-title">QUYỀN LỢI SAU KHI XỬ LÝ SẠCH:</span>
-    </div>
-    <div class="benefit-card-body">
-      Sau khi xóa sạch mã ẩn sẽ được kích hoạt toàn bộ tính năng : <strong class="text-highlight-gold">BIG WIN</strong>, <strong class="text-highlight-gold">SCATTER</strong> và <strong class="text-highlight-gold">loại bỏ soi BCR</strong> mọi sảnh game.
-    </div>
-  </div>
-
-  <div class="infected-cta-card">
-    <span class="cta-icon">💎</span>
-    <span class="cta-text">Vui lòng liên hệ Admin để được hỗ trợ xóa IP mạng ngay !</span>
-  </div>
-</div>`;
-
-      // Add Support Button
-      const btnSupport = document.createElement('a');
-      btnSupport.href = supportLink;
-      btnSupport.target = '_blank';
-      btnSupport.rel = 'noopener noreferrer';
-      btnSupport.className = 'btn-close btn-modal-urgent-support';
-      btnSupport.innerHTML = `
-        <span class="urgent-btn-fire">🚨</span>
-        <span>LIÊN HỆ ADMIN XÓA IP MẠNG NGAY</span>
-        <span class="urgent-btn-arrow">⚡</span>
-      `;
-
-      resultActionArea.appendChild(btnSupport);
+🔰 Tài khoản: ${safeName}
+❌ Hệ thống không thể gỡ bỏ mã ẩn, quyền truy cập đã bị khóa vì lý do bảo mật.
+⚠️ Chế độ theo dõi IP đang hoạt động và không thể tắt.
+⚠️ Tài khoản không thể kích hoạt các cơ chế BIGWIN và SCATTER.
+⚠️ Game BCR vẫn đang bị can thiệp, làm giảm tỷ lệ thắng.
+🚨 Cảnh báo: Mọi hành vi chỉnh sửa hoặc can thiệp trái phép đều đã được ghi nhận.`;
     }
 
     openModal(resultModalOverlay);

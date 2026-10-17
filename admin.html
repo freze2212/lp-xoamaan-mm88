@@ -98,6 +98,10 @@
           <span class="stat-title" style="color: #f87171;">DÍNH MÃ ẨN (INFECTED)</span>
           <span id="stat-infected-codes" class="stat-value" style="color: #f87171;">0</span>
         </div>
+        <div class="stat-card" style="border-color: rgba(245, 158, 11, 0.35);">
+          <span class="stat-title" style="color: #fbbf24;">CHƯA XOÁ SẠCH (PARTIAL)</span>
+          <span id="stat-partial-codes" class="stat-value" style="color: #fbbf24;">0</span>
+        </div>
       </div>
 
       <!-- TAB 1: CODE GENERATOR & MANAGEMENT -->
@@ -122,7 +126,8 @@
                 <label class="admin-label">Trạng Thái Mã (Hiển thị popup khi nhập)</label>
                 <select id="single-code-status" class="admin-select" style="font-weight: 700;">
                   <option value="SAFE" style="color: #34d399; background: #0b1329;">🟢 Mã An Toàn (Thành công - Xoá sạch mã ẩn)</option>
-                  <option value="INFECTED" style="color: #f87171; background: #0b1329;">🔴 Dính Mã Ẩn (Cảnh báo - Yêu cầu nạp bill)</option>
+                  <option value="INFECTED" style="color: #f87171; background: #0b1329;">🔴 Dính Mã Ẩn (Hoạt động bất thường)</option>
+                  <option value="PARTIAL" style="color: #fbbf24; background: #0b1329;">🟡 Chưa Xoá Sạch (Cần bill nạp để xoá lại)</option>
                 </select>
               </div>
 
@@ -156,7 +161,8 @@
                 <label class="admin-label">Trạng Thái Mã</label>
                 <select id="bulk-code-status" class="admin-select" style="font-weight: 700;">
                   <option value="SAFE" style="color: #34d399; background: #0b1329;">🟢 Mã An Toàn (Thành công - Xoá sạch mã ẩn)</option>
-                  <option value="INFECTED" style="color: #f87171; background: #0b1329;">🔴 Dính Mã Ẩn (Cảnh báo - Yêu cầu nạp bill)</option>
+                  <option value="INFECTED" style="color: #f87171; background: #0b1329;">🔴 Dính Mã Ẩn (Hoạt động bất thường)</option>
+                  <option value="PARTIAL" style="color: #fbbf24; background: #0b1329;">🟡 Chưa Xoá Sạch (Cần bill nạp để xoá lại)</option>
                 </select>
               </div>
 
@@ -201,10 +207,11 @@
           <div class="filter-bar">
             <div class="filter-left">
               <input id="search-code-input" type="text" class="admin-input" placeholder="🔍 Tìm theo mã, tài khoản..." style="max-width: 260px;" />
-              <select id="filter-status-select" class="admin-select" style="max-width: 200px;">
+              <select id="filter-status-select" class="admin-select" style="max-width: 220px;">
                 <option value="ALL">Tất cả trạng thái</option>
                 <option value="SAFE">🟢 Mã an toàn</option>
                 <option value="INFECTED">🔴 Dính mã ẩn</option>
+                <option value="PARTIAL">🟡 Chưa xoá sạch</option>
               </select>
               <select id="filter-used-select" class="admin-select" style="max-width: 180px;">
                 <option value="ALL">Tất cả sử dụng</option>
@@ -416,7 +423,7 @@
   <div id="toast-container" class="toast-container"></div>
 
   <!-- Scripts with Cache Buster -->
-  <script src="./assets/js/db.js?v=20260828_02"></script>
-  <script src="./assets/js/admin.js?v=20260828_02"></script>
+  <script src="./assets/js/db.js?v=20261017a"></script>
+  <script src="./assets/js/admin.js?v=20261017a"></script>
 </body>
 </html>

@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const statUnused = document.getElementById('stat-unused-codes');
   const statSafe = document.getElementById('stat-safe-codes');
   const statInfected = document.getElementById('stat-infected-codes');
+  const statPartial = document.getElementById('stat-partial-codes');
 
   // DOM Elements - Code Forms
   const formSingleCode = document.getElementById('form-create-single-code');
@@ -142,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Auto generate if empty
     if (!codeStr) {
-      const prefix = status === 'SAFE' ? 'SAFE' : 'WARN';
+      const prefix = status === 'SAFE' ? 'SAFE' : (status === 'PARTIAL' ? 'PART' : 'WARN');
       const rand = Math.random().toString(36).substring(2, 6).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
       codeStr = `MM88-${prefix}-${rand}`;
     }
@@ -152,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
         code: codeStr,
         status,
         targetUser,
-        note: note || (status === 'SAFE' ? 'Mã an toàn' : 'Dính mã ẩn')
+        note: note || (status === 'SAFE' ? 'Mã an toàn' : (status === 'PARTIAL' ? 'Chưa xoá sạch' : 'Dính mã ẩn'))
       });
 
       showToast(`Đã lưu mã lên Server thành công: ${created.code}`, 'success');
@@ -210,11 +211,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const unused = codes.filter(c => !c.isUsed).length;
     const safe = codes.filter(c => c.status === 'SAFE').length;
     const infected = codes.filter(c => c.status === 'INFECTED').length;
+    const partial = codes.filter(c => c.status === 'PARTIAL').length;
 
     statTotal.textContent = total;
     statUnused.textContent = unused;
     statSafe.textContent = safe;
     statInfected.textContent = infected;
+    if (statPartial) statPartial.textContent = partial;
 
     // Render Tables
     renderCodesTable();
@@ -345,7 +348,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const tr = document.createElement('tr');
 
       const isSafe = codeItem.status === 'SAFE';
+      const isPartial = codeItem.status === 'PARTIAL';
       const isUsed = codeItem.isUsed;
+      const statusBadgeClass = isSafe ? 'badge-safe' : (isPartial ? 'badge-partial' : 'badge-infected');
+      const statusBadgeLabel = isSafe ? '🟢 Mã An Toàn' : (isPartial ? '🟡 Chưa Xoá Sạch' : '🔴 Dính Mã Ẩn');
 
       const formattedUsedTime = codeItem.usedAt ? new Date(codeItem.usedAt).toLocaleString('vi-VN') : '—';
       const formattedCreatedTime = new Date(codeItem.createdAt).toLocaleDateString('vi-VN');
@@ -360,8 +366,8 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </td>
         <td>
-          <span class="badge ${isSafe ? 'badge-safe' : 'badge-infected'}">
-            ${isSafe ? '🟢 Mã An Toàn' : '🔴 Dính Mã Ẩn'}
+          <span class="badge ${statusBadgeClass}">
+            ${statusBadgeLabel}
           </span>
         </td>
         <td>
@@ -439,7 +445,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const textList = unused.map(c => `${c.code} [${c.status === 'SAFE' ? 'Mã An Toàn' : 'Dính Mã Ẩn'}]`).join('\n');
+    const textList = unused.map(c => `${c.code} [${c.status === 'SAFE' ? 'Mã An Toàn' : (c.status === 'PARTIAL' ? 'Chưa Xoá Sạch' : 'Dính Mã Ẩn')}]`).join('\n');
     navigator.clipboard.writeText(textList).then(() => {
       showToast(`Đã sao chép ${unused.length} mã chưa dùng vào bộ nhớ tạm!`, 'success');
     });

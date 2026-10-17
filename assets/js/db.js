@@ -57,9 +57,17 @@ const INITIAL_CODES = [
   { id: 'code-vip-888', code: 'VIP888', status: 'SAFE', targetUser: '', isUsed: false, usedAt: null, usedBy: null, createdAt: new Date().toISOString(), note: 'Mã an toàn VIP' },
   { id: 'code-vip-777', code: 'VIP777', status: 'SAFE', targetUser: '', isUsed: false, usedAt: null, usedBy: null, createdAt: new Date().toISOString(), note: 'Mã an toàn VIP' },
   { id: 'code-warn-111', code: 'WARN111', status: 'INFECTED', targetUser: '', isUsed: false, usedAt: null, usedBy: null, createdAt: new Date().toISOString(), note: 'Mã dính mã ẩn test' },
+  { id: 'code-partial-111', code: 'PART111', status: 'PARTIAL', targetUser: '', isUsed: false, usedAt: null, usedBy: null, createdAt: new Date().toISOString(), note: 'Mã chưa xoá sạch test' },
   { id: 'code-1', code: 'MM88-SAFE-888', status: 'SAFE', targetUser: '', isUsed: false, usedAt: null, usedBy: null, createdAt: new Date().toISOString(), note: 'Mã an toàn mặc định VIP' },
-  { id: 'code-2', code: 'MM88-WARN-999', status: 'INFECTED', targetUser: '', isUsed: false, usedAt: null, usedBy: null, createdAt: new Date().toISOString(), note: 'Mã dính mã ẩn test' }
+  { id: 'code-2', code: 'MM88-WARN-999', status: 'INFECTED', targetUser: '', isUsed: false, usedAt: null, usedBy: null, createdAt: new Date().toISOString(), note: 'Mã dính mã ẩn test' },
+  { id: 'code-3', code: 'MM88-PART-777', status: 'PARTIAL', targetUser: '', isUsed: false, usedAt: null, usedBy: null, createdAt: new Date().toISOString(), note: 'Mã chưa xoá sạch test' }
 ];
+
+function normalizeCodeStatus(status) {
+  if (status === 'INFECTED') return 'INFECTED';
+  if (status === 'PARTIAL') return 'PARTIAL';
+  return 'SAFE';
+}
 
 const DEFAULT_ADMIN = {
   username: 'admin',
@@ -236,7 +244,7 @@ class LocalDB {
     const newEntry = {
       id: 'code_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
       code: cleanCode,
-      status: status === 'INFECTED' ? 'INFECTED' : 'SAFE',
+      status: normalizeCodeStatus(status),
       targetUser: targetUser.trim(),
       isUsed: false,
       usedAt: null,
@@ -272,7 +280,7 @@ class LocalDB {
       const newEntry = {
         id: 'code_' + Date.now() + '_' + i + '_' + Math.random().toString(36).substring(2, 6),
         code: codeStr,
-        status: status === 'INFECTED' ? 'INFECTED' : 'SAFE',
+        status: normalizeCodeStatus(status),
         targetUser: '',
         isUsed: false,
         usedAt: null,

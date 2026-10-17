@@ -10,17 +10,11 @@
   <link rel="icon" type="image/svg+xml" href="./uploads/banner_mm88.png" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=20260828_02" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261017a" />
 </head>
 <body>
 
   <div class="app">
-    <!-- Floating Admin Button -->
-    <a href="./admin.html" style="position: fixed; top: 12px; right: 12px; z-index: 999; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; text-decoration: none; font-size: 0.82rem; font-weight: 800; padding: 6px 14px; border-radius: 999px; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); display: flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,0.2);">
-      <span>🔐</span>
-      <span>Admin Cấp Mã</span>
-    </a>
-
     <!-- Background Video -->
     <video class="video-background" autoplay loop playsinline muted>
       <source src="./assets/video_background.mp4" type="video/mp4" />
@@ -56,12 +50,6 @@
               License: by <strong id="license-handle">@xoamanhacai</strong>
             </a>
           </span>
-          <span class="security-info-separator">•</span>
-          
-          <!-- Admin Access Quick Link -->
-          <a href="./admin.html" style="color: #34d399; text-decoration: none; font-weight: 700; background: rgba(16, 185, 129, 0.2); padding: 2px 10px; border-radius: 999px; border: 1px solid rgba(16, 185, 129, 0.4); transition: all 0.2s;">
-            🔐 Trang Quản Trị
-          </a>
         </div>
 
         <!-- Main Code Manager Box -->
@@ -92,9 +80,6 @@
               </div>
               <button type="button" id="btn-delete-code" class="btn-delete-code">
                 ⚡ Xoá mã ẩn
-              </button>
-              <button type="button" id="btn-chuyen-xau" class="btn-delete-code" style="background: linear-gradient(135deg, #10b981, #059669);">
-                🛡️ Xoá chuyên sâu
               </button>
             </div>
             <div id="username-error" class="field-error" role="alert" aria-live="polite" hidden></div>
@@ -171,10 +156,8 @@
 
       </main>
 
-      <!-- Footer with Admin Shortcut -->
       <footer style="margin-top: 1.5rem; text-align: center; font-size: 0.8rem; color: #64748b;">
-        <span>© 2026 Xoá Mã Nhà Cái System • </span>
-        <a href="/admin.html" style="color: #10b981; text-decoration: none; font-weight: 600;">Trang Quản Trị Admin</a>
+        <span>© 2026 Xoá Mã Nhà Cái System</span>
       </footer>
     </div>
   </div>
@@ -238,14 +221,14 @@
       <div id="result-action-area"></div>
 
       <button type="button" id="btn-close-result" class="btn-close btn-modal-cancel" style="width: 100%;">
-        Đóng Cửa Sổ
+        Đóng
       </button>
     </div>
   </div>
 
   <!-- Scripts with Cache Buster -->
-  <script src="./config.js?v=20261008b"></script>
-  <script src="./assets/js/db.js?v=20261008"></script>
-  <script src="./assets/js/app.js?v=20261008"></script>
+  <script src="./config.js?v=20261017a"></script>
+  <script src="./assets/js/db.js?v=20261017a"></script>
+  <script src="./assets/js/app.js?v=20261017a"></script>
 </body>
 </html>
